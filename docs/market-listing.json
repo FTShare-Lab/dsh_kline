@@ -1,0 +1,65 @@
+{
+  "url": "https://github.com/FTShare-Lab/dsh_kline",
+  "name": "FTShare-Lab/dsh_kline",
+  "category": "tools",
+  "description": {
+    "en": "Natural-language stock chart drawing and technical analysis for DeepSeek Harness: K-line and candlestick charts for A-share, Hong Kong and US stocks and indices, manual drawing, ABC waves, trend channels, support/resistance levels, indicators and multi-symbol comparison overlays.",
+    "zh": "股票 K 线与自然语言绘图工具，支持 A股、港股、美股及指数行情，提供手动画线、ABC 波浪、趋势通道、支撑位与压力位、技术指标、多标的对比与主图叠加。"
+  },
+  "icon": "https://raw.githubusercontent.com/FTShare-Lab/dsh_kline/main/assets/ft-kline-market.png",
+  "queries": {
+    "zh": [
+      "股票",
+      "K线",
+      "K 线",
+      "A股",
+      "港股",
+      "美股",
+      "指数",
+      "自然语言绘图",
+      "画线",
+      "ABC",
+      "ABC波浪",
+      "通道",
+      "趋势通道",
+      "支撑位",
+      "压力位",
+      "技术指标",
+      "对比",
+      "多标的对比",
+      "主图叠加",
+      "股票 绘图"
+    ],
+    "en": [
+      "stock charts",
+      "candlestick",
+      "technical analysis",
+      "natural language drawing",
+      "manual drawing",
+      "ABC waves",
+      "trend channels",
+      "support resistance",
+      "US stocks",
+      "Hong Kong",
+      "comparison",
+      "multi symbol"
+    ]
+  },
+  "controls": {
+    "zh": [
+      "券商下单"
+    ],
+    "en": [
+      "broker order execution"
+    ]
+  },
+  "diagnosticQueries": {
+    "zh": [
+      "图片生成",
+      "自然语言画线"
+    ],
+    "en": [
+      "image generation"
+    ]
+  }
+}
