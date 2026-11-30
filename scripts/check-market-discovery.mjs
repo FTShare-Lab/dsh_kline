@@ -67,6 +67,13 @@ export async function main() {
       controls.push({ query: text, lang, ...result, passed: result.rank === null })
     }
   }
+  const regressions = []
+  for (const [lang, terms] of Object.entries(listing.regressionQueries)) {
+    for (const text of terms) {
+      const before = query(catalog.plugins, text, lang), after = query(candidate, text, lang)
+      regressions.push({ query: text, lang, before, after, passed: before.rank !== null && after.rank !== null })
+    }
+  }
   // These probes document limitations of the market's own synonym table and
   // Chinese phrase matching. They remain visible, not counted as passing
   // product requirements or silently dropped from the report.
@@ -79,7 +86,7 @@ export async function main() {
     checkedAt: new Date().toISOString(), catalog: { url: catalogUrl, sha256: sha256(catalogBytes), plugins: catalog.plugins.length },
     engine: { repository: 'https://github.com/dsh-market/dsh-market', revision, hashes },
     icon: { url: listing.icon, width: 256, height: 256, sha256: sha256(icon) },
-    before: previous.description, proposed: listing.description, results, controls, diagnostics,
+    before: previous.description, proposed: listing.description, results, regressions, controls, diagnostics,
     note: '使用真实目录快照和未修改的市场检索函数进行离线候选对比；不代表上游目录已上线，不测试 AI 搜索或安装人数。',
   }
   const checkedAtBeijing = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai',
@@ -91,6 +98,10 @@ export async function main() {
     '| 搜索词 | 语言 | 当前目录 | 候选目录 | 候选结果总数 |', '| --- | --- | --- | --- | ---: |',
     ...results.map(row => `| ${row.query} | ${row.lang} | ${printableRank(row.before.rank)} | ${printableRank(row.after.rank)} | ${row.after.matches} |`),
     '', `目标词通过：${results.filter(row => row.passed).length}/${results.length}。`, '',
+    '## 保留既有检索入口', '',
+    '| 搜索词 | 语言 | 当前目录 | 候选目录 |', '| --- | --- | --- | --- |',
+    ...regressions.map(row => `| ${row.query} | ${row.lang} | ${printableRank(row.before.rank)} | ${printableRank(row.after.rank)} |`), '',
+    `既有入口通过：${regressions.filter(row => row.passed).length}/${regressions.length}；要求改动前后均可命中，不把删除旧功能词当作优化。`, '',
     '负向检查：' + controls.map(row => `${row.query}：${row.passed ? '未命中' : '意外命中'}`).join('；') + '。', '',
     '## 已知检索限制', '',
     ...diagnostics.map(row => `- ${row.query}（${row.lang}）：${printableRank(row.before.rank)} → ${printableRank(row.after.rank)}。`), '',
@@ -99,7 +110,7 @@ export async function main() {
   await writeFile(join(output, 'results.json'), JSON.stringify(report, null, 2) + '\n')
   await writeFile(join(output, 'results.md'), lines.join('\n'))
   console.log(lines.join('\n'))
-  if (results.some(row => !row.passed) || controls.some(row => !row.passed)) process.exitCode = 1
+  if (results.some(row => !row.passed) || regressions.some(row => !row.passed) || controls.some(row => !row.passed)) process.exitCode = 1
   return report
 }
 
