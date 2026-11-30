@@ -23,9 +23,12 @@ export async function main() {
   const listing = JSON.parse(await readFile(join(root, 'docs/market-listing.json'), 'utf8'))
   const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
   if (manifest.description !== listing.description.en) throw Error('npm 与市场英文简介未同步。')
-  const icon = await readFile(join(root, 'assets/ft-kline-market.png'))
-  if (icon.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' || icon.readUInt32BE(16) !== 256 || icon.readUInt32BE(20) !== 256)
-    throw Error('市场图标必须是 256 × 256 PNG。')
+  const icon = await readFile(join(root, listing.iconAsset))
+  if (icon.length < 24 || icon.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a')
+    throw Error('市场图标必须是 PNG。')
+  const iconWidth = icon.readUInt32BE(16), iconHeight = icon.readUInt32BE(20)
+  if (iconWidth < 256 || iconWidth !== iconHeight)
+    throw Error('市场图标必须是至少 256 像素的正方形 PNG。')
 
   const output = join(root, 'output/market-discovery')
   const sourceDir = join(output, 'market-engine')
@@ -85,7 +88,7 @@ export async function main() {
   const report = {
     checkedAt: new Date().toISOString(), catalog: { url: catalogUrl, sha256: sha256(catalogBytes), plugins: catalog.plugins.length },
     engine: { repository: 'https://github.com/dsh-market/dsh-market', revision, hashes },
-    icon: { url: listing.icon, width: 256, height: 256, sha256: sha256(icon) },
+    icon: { url: listing.icon, source: listing.iconSource, width: iconWidth, height: iconHeight, sha256: sha256(icon) },
     before: previous.description, proposed: listing.description, results, regressions, controls, diagnostics,
     note: '使用真实目录快照和未修改的市场检索函数进行离线候选对比；不代表上游目录已上线，不测试 AI 搜索或安装人数。',
   }

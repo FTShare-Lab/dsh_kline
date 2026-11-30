@@ -80,7 +80,11 @@
 
 - 文案源：`docs/market-listing.json`；npm 简介与市场英文简介一致。
 - npm 关键词补充股票、技术分析、自然语言绘图、ABC、通道、支撑压力、多市场及对比能力，保留原有安装标识与宿主关键词。
-- 市场图标：`assets/ft-kline-market.png`，256 × 256、4,266 字节，从既有 `plugins/ft-kline/assets/ft-kline.svg` 导出。市场目录只接受位图，因此使用 PNG。
+- 市场图标：`assets/ftshare-market.png`，保留 FTShare 原始蓝色标识；460 × 460、5,801 字节，与 FTShare-Lab GitHub 头像高清原 PNG 字节完全一致。源地址：`https://avatars.githubusercontent.com/u/296093461?v=4&s=512`。使用不可变提交地址，避免沿用之前图标的缓存。
 - 目录 PR 只修改 `data/plugins/FTShare-Lab__dsh_kline.yml` 的本条目，保留名称、地址和分类。
 - 执行 `pnpm verify:market-search` 可重跑相同搜索代码与新目录快照的比较；输出保存在 `output/market-discovery/`。
 - 本轮不发布 npm 或 GitHub 新版本；npm 关键词的线上变化留待下一次获准发布。
+
+## FTShare 标识确认
+
+根据用户确认，市场条目继续使用原 FTShare 标识。此前独立 K 线图标方案撤回，现仅使用原标识的高清 PNG。检索文案、关键词和截图保持本轮已验收内容。图标源文件 SHA-256：`dafb6e409798adcabe2c26090c522f9634dc4402784b3df53cdf39d875cda92d`。
