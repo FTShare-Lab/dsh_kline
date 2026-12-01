@@ -6,13 +6,13 @@
 
 简体中文 · [English](README.en.md)
 
-[![跨平台测试](https://github.com/FTShare-Lab/dsh_kline/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/FTShare-Lab/dsh_kline/actions/workflows/install.yml) [![npm](https://img.shields.io/npm/v/%40ftshare-lab%2Fdsh-kline?label=npm)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=npm-badge-zh) [![npm 月下载量](https://img.shields.io/npm/dm/%40ftshare-lab%2Fdsh-kline?label=downloads%2Fmonth)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=npm-badge-zh) [![最新发布](https://img.shields.io/github/v/release/FTShare-Lab/dsh_kline?label=Release)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=release-badge-zh) [![MIT](https://img.shields.io/github/license/FTShare-Lab/dsh_kline)](LICENSE)
+[![跨平台测试](https://github.com/FTShare-Lab/dsh_kline/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/FTShare-Lab/dsh_kline/actions/workflows/install.yml) [![npm](https://img.shields.io/npm/v/%40ftshare-lab%2Fdsh-kline?label=npm)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-npm-badge-zh) [![npm 月下载量](https://img.shields.io/npm/dm/%40ftshare-lab%2Fdsh-kline?label=downloads%2Fmonth)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-npm-badge-zh) [![最新发布](https://img.shields.io/github/v/release/FTShare-Lab/dsh_kline?label=Release)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-release-badge-zh) [![MIT](https://img.shields.io/github/license/FTShare-Lab/dsh_kline)](LICENSE)
 
 [绘图清单](#支持哪些绘图) · [ABC 与通道实测](#自然语言绘图实测) · [绘图工作台](#绘图工作台与价格形态) · [大盘与对比](#大盘与主图对比) · [安装](#安装) · [文档](#文档)
 
 当前 GitHub 发布版本 **v0.6.16**，npm 包名 **`@ftshare-lab/dsh-kline`**。图形直接显示，关闭工具面板后保留；用户可切换候选、继续修改或清除。
 
-[安装入口与下载](https://ft-kline-links.zippymarshmallow.chatgpt.site/?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=install-zh) · 支持 DSH 与 Codex。
+[安装入口与下载](https://ft-kline-links.zippymarshmallow.chatgpt.site/?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-install-zh) · 支持 DSH 与 Codex。
 
 ## 本次更新：官网入口与渠道归因
 
@@ -143,7 +143,7 @@ GitHub 版本使用下方入口安装；npm 当前版本见上方徽章：
 dsh plugin --profile web add github:FTShare-Lab/dsh_kline
 ```
 
-插件市场中搜索 `dsh_kline` 也可安装；市场的版本与下载数据随其目录同步。npm 当前版本见[包页面](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=npm-badge-zh)，下载量不代表独立安装人数。
+插件市场中搜索 `dsh_kline` 也可安装；市场的版本与下载数据随其目录同步。npm 当前版本见[包页面](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-npm-badge-zh)，下载量不代表独立安装人数。
 
 [![插件市场中的 dsh_kline 安装与更新入口](docs/images/dsh-market.png)](docs/images/dsh-market.png)
 
@@ -190,4 +190,4 @@ codex plugin add ft-kline@ftshare
 | 官网入口与渠道统计 | [UTM 说明](docs/utm-attribution.md) |
 | 版本与验收 | [更新日志](CHANGELOG.md) · [v0.6.16 发布说明](docs/release-notes-v0.6.16.md) · [验收记录](docs/release-acceptance-v0.6.16.md) |
 
-[MIT License](LICENSE) · [前端来源](PROVENANCE.md) · [GitHub Releases](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=release-badge-zh)
+[MIT License](LICENSE) · [前端来源](PROVENANCE.md) · [GitHub Releases](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-release-badge-zh)

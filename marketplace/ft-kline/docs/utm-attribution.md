@@ -12,7 +12,9 @@
 
 [公开推广页](https://ft-kline-links.zippymarshmallow.chatgpt.site/)与[统计后台](https://ft-kline-links.zippymarshmallow.chatgpt.site/admin)由独立网站承载。后台需要管理员登录；产品字段为 `dsh_kline`，同时保留 `a-share-etf-board` 与 `a-share-vix-board` 的独立统计。历史 `kline` 记录在报表中合并到 `dsh_kline`，不删除旧记录。
 
-GitHub README 链接使用 `utm_source=github`、`utm_medium=readme`、`utm_campaign=evergreen`，并按安装入口或徽章区分 `utm_content`。其他推广渠道可在后台生成链接。
+当前产品的全部新链接统一使用 `utm_source=dsh_kline`，后台产品字段也为 `dsh_kline`。GitHub README 使用 `utm_medium=github`、`utm_campaign=evergreen`；`utm_content` 以 `readme-` 开头，区分安装入口、徽章和语言。微信、X、插件市场等渠道由 `utm_medium` 区分；官网直达链接保留前述 `AI` medium 与宿主 campaign。
+
+推广后台生成器固定 K-Line 的产品来源，不能改成 GitHub 等渠道名。旧 `utm_source=github`、`wechat` 等链接继续可用，收到请求和读取报表时统一归为 `source=dsh_kline`、`medium=原渠道`；旧数据库计数不重写、不删除。后台按渠道显示，CSV 的 source 字段使用产品标识。ETF、VIX 的独立产品标识与既有归因保持不变。
 
 - 页面访问、点击、复制和直接入口跳转分别记录，不能合计为独立用户或安装量。
 - 页面上的一次出站点击使用一个短期操作编号；相同编号的并发请求、重试只计一次，另一次点击可以再次计数。
@@ -20,4 +22,4 @@ GitHub README 链接使用 `utm_source=github`、`utm_medium=readme`、`utm_camp
 - 测试使用 `qa-` 渠道活动标签，默认报表排除，不混入真实推广数据。
 - 统计网站出现故障时仍保留跳转；npm 月下载徽章来自 npm，不等于该后台的点击数。
 
-本版独立网站来源提交：`8c8402a00061df0b2b29afb66e0d4f5e85372070`（Sites 版本 4）。
+独立推广站通过 Sites 单独部署，运行版本与 npm 插件版本分别管理；旧安装包内的旧链接仍按上述兼容规则处理。
