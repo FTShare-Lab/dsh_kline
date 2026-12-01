@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ft-kline",
-  "version": "0.6.15",
+  "version": "0.6.16",
   "description": "免费数据 / Free data for supported daily charts, interactive K-line analysis and natural-language drawing for Codex Desktop and CLI.",
   "extensions": {
     "com.openai": {

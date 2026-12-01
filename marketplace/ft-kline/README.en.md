@@ -10,7 +10,7 @@ Free data covers selected A-share, Hong Kong and US historical daily charts and 
 
 [Drawing tools](#supported-drawing-tools) · [ABC and channel examples](#natural-language-drawing-in-action) · [Drawing workbench](#drawing-workbench-and-price-patterns) · [Market and comparison](#market-overview-and-chart-comparison) · [Install](#install) · [Documentation](#documentation)
 
-Current GitHub release: **v0.6.15**. npm package: **`@ftshare-lab/dsh-kline`**. Drawings appear directly and remain when the controls are closed. Switch candidates, continue editing, or clear them yourself.
+Current GitHub release: **v0.6.16**. npm package: **`@ftshare-lab/dsh-kline`**. Drawings appear directly and remain when the controls are closed. Switch candidates, continue editing, or clear them yourself.
 
 [Installation and downloads](https://ft-kline-links.zippymarshmallow.chatgpt.site/?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=install-en) · For DSH and Codex.
 
@@ -134,7 +134,7 @@ Supports macOS, Linux, and native Windows. First launch downloads dependencies a
 Install a working DSH Web host and **Python 3.11+**, then run:
 
 ```bash
-dsh plugin --profile web add @ftshare-lab/dsh-kline@0.6.15
+dsh plugin --profile web add @ftshare-lab/dsh-kline@0.6.16
 ```
 
 GitHub installation is also available:
@@ -188,6 +188,6 @@ Market data may be delayed. Patterns and counts support research and review, wit
 | Host and provider integration | [Embedding](docs/embedding.md) · [Provider adaptation](docs/provider-adaptation.md) |
 | DSH route authentication and older hosts | [Host authentication](docs/host-route-authentication.md) |
 | Website links and attribution | [UTM details](docs/utm-attribution.md) |
-| Releases and acceptance | [Changelog](CHANGELOG.md) · [v0.6.15 release notes](docs/release-notes-v0.6.15.md) · [Acceptance](docs/release-acceptance-v0.6.15.md) |
+| Releases and acceptance | [Changelog](CHANGELOG.md) · [v0.6.16 release notes](docs/release-notes-v0.6.16.md) · [Acceptance](docs/release-acceptance-v0.6.16.md) |
 
 [MIT License](LICENSE) · [Frontend provenance](PROVENANCE.md) · [GitHub Releases](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=release-badge-en)
