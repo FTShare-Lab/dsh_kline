@@ -6,13 +6,13 @@ Free data covers selected A-share, Hong Kong and US historical daily charts and 
 
 [简体中文](README.md) · English
 
-[![Cross-platform tests](https://github.com/FTShare-Lab/dsh_kline/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/FTShare-Lab/dsh_kline/actions/workflows/install.yml) [![npm](https://img.shields.io/npm/v/%40ftshare-lab%2Fdsh-kline?label=npm)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=npm-badge-en) [![npm monthly downloads](https://img.shields.io/npm/dm/%40ftshare-lab%2Fdsh-kline?label=downloads%2Fmonth)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=npm-badge-en) [![Latest release](https://img.shields.io/github/v/release/FTShare-Lab/dsh_kline?label=Release)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=release-badge-en) [![MIT](https://img.shields.io/github/license/FTShare-Lab/dsh_kline)](LICENSE)
+[![Cross-platform tests](https://github.com/FTShare-Lab/dsh_kline/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/FTShare-Lab/dsh_kline/actions/workflows/install.yml) [![npm](https://img.shields.io/npm/v/%40ftshare-lab%2Fdsh-kline?label=npm)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-npm-badge-en) [![npm monthly downloads](https://img.shields.io/npm/dm/%40ftshare-lab%2Fdsh-kline?label=downloads%2Fmonth)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-npm-badge-en) [![Latest release](https://img.shields.io/github/v/release/FTShare-Lab/dsh_kline?label=Release)](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-release-badge-en) [![MIT](https://img.shields.io/github/license/FTShare-Lab/dsh_kline)](LICENSE)
 
 [Drawing tools](#supported-drawing-tools) · [ABC and channel examples](#natural-language-drawing-in-action) · [Drawing workbench](#drawing-workbench-and-price-patterns) · [Market and comparison](#market-overview-and-chart-comparison) · [Install](#install) · [Documentation](#documentation)
 
 Current GitHub release: **v0.6.16**. npm package: **`@ftshare-lab/dsh-kline`**. Drawings appear directly and remain when the controls are closed. Switch candidates, continue editing, or clear them yourself.
 
-[Installation and downloads](https://ft-kline-links.zippymarshmallow.chatgpt.site/?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=install-en) · For DSH and Codex.
+[Installation and downloads](https://ft-kline-links.zippymarshmallow.chatgpt.site/?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-install-en) · For DSH and Codex.
 
 ## This update: website access and channel attribution
 
@@ -143,7 +143,7 @@ GitHub installation is also available:
 dsh plugin --profile web add github:FTShare-Lab/dsh_kline
 ```
 
-You can also find `dsh_kline` in the plugin marketplace. Its version and download information depend on catalog synchronization. See the [npm package](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=npm-badge-en) for the published version; downloads are not unique installations.
+You can also find `dsh_kline` in the plugin marketplace. Its version and download information depend on catalog synchronization. See the [npm package](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/npm?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-npm-badge-en) for the published version; downloads are not unique installations.
 
 [![dsh_kline installation and update entry in the plugin marketplace](docs/images/dsh-market.png)](docs/images/dsh-market.png)
 
@@ -190,4 +190,4 @@ Market data may be delayed. Patterns and counts support research and review, wit
 | Website links and attribution | [UTM details](docs/utm-attribution.md) |
 | Releases and acceptance | [Changelog](CHANGELOG.md) · [v0.6.16 release notes](docs/release-notes-v0.6.16.md) · [Acceptance](docs/release-acceptance-v0.6.16.md) |
 
-[MIT License](LICENSE) · [Frontend provenance](PROVENANCE.md) · [GitHub Releases](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=release-badge-en)
+[MIT License](LICENSE) · [Frontend provenance](PROVENANCE.md) · [GitHub Releases](https://ft-kline-links.zippymarshmallow.chatgpt.site/go/release?utm_source=dsh_kline&utm_medium=github&utm_campaign=evergreen&utm_content=readme-release-badge-en)

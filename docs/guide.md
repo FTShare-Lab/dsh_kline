@@ -261,6 +261,6 @@ FTShare 只是默认适配器，不是分析引擎的前提。调用方可以把
 
 [公开安装入口](https://ft-kline-links.zippymarshmallow.chatgpt.site/)支持 DSH 与 Codex；[统计后台](https://ft-kline-links.zippymarshmallow.chatgpt.site/admin)仅站点所有者的 ChatGPT 账号可访问。后台提供 7／30／90 天汇总、CSV 导出和推广链接生成器。
 
-例如分享：`https://ft-kline-links.zippymarshmallow.chatgpt.site/?utm_source=x&utm_medium=social&utm_campaign=evergreen&utm_content=post`。来源支持 github、x、wechat、dsh-marketplace、codex-marketplace 等；`/go/npm`、`/go/release`、`/go/github`、`/go/codex` 和 `/go/ftshare` 为固定目标跳转入口。
+例如分享：`https://ft-kline-links.zippymarshmallow.chatgpt.site/?utm_source=dsh_kline&utm_medium=x&utm_campaign=evergreen&utm_content=post`。产品来源 `utm_source` 固定为 `dsh_kline`，`utm_medium` 区分 github、x、wechat、dsh-marketplace、codex-marketplace 等渠道；`/go/npm`、`/go/release`、`/go/github`、`/go/codex` 和 `/go/ftshare` 为固定目标跳转入口。
 
 独立服务只保存按日、来源、活动及入口汇总的访问、出站点击和成功复制命令次数，排除已知预览机器人与预加载。次数不代表独立用户或实际安装；浏览器限制或统计服务故障可能少计，历史下载不能补录来源。计数表不保存 API Key、对话、标的、访问者身份、IP 或 User-Agent；已安装插件不会后台上报。插件的 FTShare 申请链接仍直达官网，不依赖推广服务。
