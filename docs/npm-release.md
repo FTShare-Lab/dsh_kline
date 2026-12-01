@@ -6,6 +6,8 @@ npm 安装包与 DSH GitHub 发行资产使用同一份已验证的 TGZ，避免
 
 ## 发布前
 
+`package.json.description` 是独立维护的 npm 简介，使用完整的英文短句且不超过 255 字符；`docs/market-listing.json` 保留市场的中英文完整简介，两者不要求相同。关键词继续由 `package.json.keywords` 维护。`verify:package`、`pack:release` 与 `verify:market-search` 会拒绝过长、空白或多行 npm 简介；不要截取长文的前 255 字符来凑长度。修改简介在下次获准发布的新 npm 版本中生效，不重发或改写已发布版本。
+
 1. 推送候选分支（`test` 或 `codex/*`），等待九组跨平台 CI 全部通过，完成 DSH/Codex 桌面验收，再合并 `main`。
 2. 创建 `v0.6.15` 标签，等待现有发行流水线生成草稿资产；下载 TGZ/ZIP，校验版本、SHA-256 和内容。
 3. 本机使用 `npm login` 登录有 `@ftshare-lab` scope 发布权限的账号；`npm whoami` 核对账号。GitHub 组织权限不等于 npm 组织权限，发布前分别核对。

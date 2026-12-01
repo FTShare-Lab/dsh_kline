@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { validateNpmMetadata } from './npm-metadata.mjs'
 
 // Run the unmodified public market implementation, not an approximation of
 // its matcher. Pin the revision so metadata comparisons are reproducible.
@@ -22,7 +23,7 @@ async function download(url) {
 export async function main() {
   const listing = JSON.parse(await readFile(join(root, 'docs/market-listing.json'), 'utf8'))
   const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
-  if (manifest.description !== listing.description.en) throw Error('npm 与市场英文简介未同步。')
+  validateNpmMetadata(manifest)
   const icon = await readFile(join(root, listing.iconAsset))
   if (icon.length < 24 || icon.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a')
     throw Error('市场图标必须是 PNG。')
