@@ -156,6 +156,7 @@
     "generate:client-view": "node ./scripts/generate-client-view.mjs",
     "build:sidebar": "pnpm generate:client-view && tsc -p tsconfig.json && tsdown --config tsdown.config.ts && pnpm verify:package",
     "verify:package": "node ./scripts/verify-package.mjs",
+    "verify:ftshare-links": "node ./scripts/check-ftshare-links.mjs",
     "verify:packages": "pnpm verify:package && pnpm pack:release && pnpm pack:codex",
     "dsh:web": "bash ./scripts/run-dsh-web.sh",
     "test": "node ./scripts/run-tests.mjs",

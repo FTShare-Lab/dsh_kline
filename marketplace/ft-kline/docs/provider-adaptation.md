@@ -12,13 +12,13 @@ The official gateway documentation is the source of truth; the SDK is an impleme
 
 | Capability | Official documentation | Tier | Registered transports |
 | --- | --- | --- | --- |
-| Daily candles | [stock-candlesticks](https://market.ft.tech/gateway/doc/p/owq0364i) | Free | `http_get` → `sdk` |
+| Daily candles | [stock-candlesticks](https://market.ft.tech/gateway/doc/p/owq0364i?utm_source=dsh_kline&utm_medium=AI&utm_campaign=dsh&utm_content=provider-docs) | Free | `http_get` → `sdk` |
 | Realtime stock minute candles | `api/v4/market/data/stock-realtime-minute-kline` | API key | `sdk` |
-| Historical minute candles | [stock-minutes](https://market.ft.tech/gateway/doc/p/z9lsvrvu) | Base | `http_get` → `sdk` |
-| Index daily candles | [index-candlesticks](https://market.ft.tech/gateway/doc/p/gr2q0bjx) | Free | `sdk` |
-| Index historical minute candles | [index-minutes](https://market.ft.tech/gateway/doc/p/ls85mq5n) | Base | `sdk` |
+| Historical minute candles | [stock-minutes](https://market.ft.tech/gateway/doc/p/z9lsvrvu?utm_source=dsh_kline&utm_medium=AI&utm_campaign=dsh&utm_content=provider-docs) | Base | `http_get` → `sdk` |
+| Index daily candles | [index-candlesticks](https://market.ft.tech/gateway/doc/p/gr2q0bjx?utm_source=dsh_kline&utm_medium=AI&utm_campaign=dsh&utm_content=provider-docs) | Free | `sdk` |
+| Index historical minute candles | [index-minutes](https://market.ft.tech/gateway/doc/p/ls85mq5n?utm_source=dsh_kline&utm_medium=AI&utm_campaign=dsh&utm_content=provider-docs) | Base | `sdk` |
 
-The pinned SDK is 1.0.7 and defaults to `https://market.ft.tech/gateway/`. The official [four-tier capability table](https://market.ft.tech/gateway/doc/p/pb8eizu3) is used for entitlement labels. Free endpoints are live-checked without paid credentials; paid endpoints are checked against official method names, paths, parameters, and symbol formats, but remain marked unverified until a permitted live request succeeds.
+The pinned SDK is 1.0.7 and defaults to `https://market.ft.tech/gateway/`. The official [four-tier capability table](https://market.ft.tech/gateway/doc/p/pb8eizu3?utm_source=dsh_kline&utm_medium=AI&utm_campaign=dsh&utm_content=provider-docs) is used for entitlement labels. Free endpoints are live-checked without paid credentials; paid endpoints are checked against official method names, paths, parameters, and symbol formats, but remain marked unverified until a permitted live request succeeds.
 
 The registry in `tools/fetch.py` is intentionally small. Do not add a URL because an upstream response suggests it. Add a candidate only after checking its official documentation and testing its method, path, parameters, symbol format, authentication behavior, and response fields.
 
