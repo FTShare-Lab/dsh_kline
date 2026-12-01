@@ -1,7 +1,7 @@
 {
   "name": "@ftshare-lab/dsh-kline",
   "version": "0.6.15",
-  "description": "Stock and index charts for DeepSeek Harness: A-share, Hong Kong and US markets, natural-language drawing, ABC waves, trend channels, support/resistance, technical indicators, comparison overlays, news and fundamentals.",
+  "description": "免费数据 / Free data for supported daily charts. K-line analysis and natural-language drawing for DeepSeek Harness: A-share, Hong Kong and US stocks and indices, ABC waves, trend channels, indicators, comparisons, news and fundamentals.",
   "license": "MIT",
   "type": "module",
   "files": [

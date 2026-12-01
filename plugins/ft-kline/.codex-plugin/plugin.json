@@ -1,10 +1,10 @@
 {
   "name": "ft-kline",
   "version": "0.6.15",
-  "description": "Interactive K-line charts, market data and technical analysis for Codex Desktop and CLI.",
+  "description": "免费数据 / Free data for supported daily charts, interactive K-line analysis and natural-language drawing for Codex Desktop and CLI.",
   "interface": {
     "displayName": "FT K-Line",
-    "shortDescription": "Interactive charts and technical analysis",
+    "shortDescription": "免费数据 · Free data and chart analysis",
     "developerName": "FTShare-Lab",
     "category": "Productivity",
     "websiteURL": "https://github.com/FTShare-Lab/dsh_kline",
