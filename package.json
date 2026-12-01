@@ -1,6 +1,6 @@
 {
   "name": "@ftshare-lab/dsh-kline",
-  "version": "0.6.14",
+  "version": "0.6.15",
   "description": "Interactive stock charts and natural-language drawing for DeepSeek Harness: K-line/candlestick charts for A-share, Hong Kong and US stocks and indices, multi-market quotes, technical analysis and indicators, manual drawing, ABC waves, trend channels, support/resistance, multi-symbol comparison overlays, news and fundamentals.",
   "license": "MIT",
   "type": "module",
@@ -80,7 +80,10 @@
     "docs/utm-attribution.md",
     "docs/desktop-network-compatibility.md",
     "docs/release-notes-v0.6.14.md",
-    "docs/release-acceptance-v0.6.14.md"
+    "docs/release-acceptance-v0.6.14.md",
+    "docs/release-notes-v0.6.15.md",
+    "docs/release-acceptance-v0.6.15.md",
+    "docs/host-route-authentication.md"
   ],
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -145,9 +148,9 @@
   },
   "scripts": {
     "bootstrap": "node ./scripts/run-dsh-kline.mjs --prepare-project",
-    "pack:release": "node ./scripts/build-release-package.mjs ./release/dsh-kline-v0.6.14.tgz",
-    "pack:codex": "node ./scripts/build-codex-package.mjs ./release/ft-kline-v0.6.14.zip && node ./scripts/verify-codex-package.mjs ./release/ft-kline-v0.6.14.zip",
-    "smoke:codex-package": "python ./scripts/smoke-codex-package.py ./release/ft-kline-v0.6.14.zip",
+    "pack:release": "node ./scripts/build-release-package.mjs ./release/dsh-kline-v0.6.15.tgz",
+    "pack:codex": "node ./scripts/build-codex-package.mjs ./release/ft-kline-v0.6.15.zip && node ./scripts/verify-codex-package.mjs ./release/ft-kline-v0.6.15.zip",
+    "smoke:codex-package": "python ./scripts/smoke-codex-package.py ./release/ft-kline-v0.6.15.zip",
     "generate:client-view": "node ./scripts/generate-client-view.mjs",
     "build:sidebar": "pnpm generate:client-view && tsc -p tsconfig.json && tsdown --config tsdown.config.ts && pnpm verify:package",
     "verify:package": "node ./scripts/verify-package.mjs",

@@ -13,6 +13,10 @@ interface WebServerContext {
         }): () => void;
     };
     ftshareSettings?: FtshareSettingsService;
+    connection?: {
+        requestRejection?(request: IncomingMessage): unknown;
+        admit?(request: IncomingMessage): unknown;
+    };
     webServer: {
         register(route: {
             kind: 'prefix';

@@ -9,7 +9,11 @@ import { join } from 'node:path'
 const testRuntime = await mkdtemp(join(tmpdir(), 'dsh-kline-session-test-'))
 process.env.DSH_KLINE_RUNTIME_DIR = testRuntime
 process.env.DSH_KLINE_CACHE_DIR = join(testRuntime, 'cache')
-const { apply, runtimeDirectory } = await import('../src/index.ts')
+const { apply: applyPlugin, runtimeDirectory } = await import('../src/index.ts')
+// Routing fixtures run after successful host authentication; admission has its own tests.
+const apply = (ctx: Parameters<typeof applyPlugin>[0]) => applyPlugin({
+  ...ctx, connection: {requestRejection: () => undefined},
+})
 after(async () => { await rm(testRuntime, { recursive: true, force: true }) })
 
 test('each Harness uses only its own live MCP locator, never a sibling or stale service', async () => {

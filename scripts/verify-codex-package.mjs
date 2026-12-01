@@ -3,7 +3,8 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
-const archive = resolve(process.argv[2] ?? `${root}/release/ft-kline-v0.6.13.zip`)
+const version = JSON.parse(await readFile(`${root}/package.json`, 'utf8')).version
+const archive = resolve(process.argv[2] ?? `${root}/release/ft-kline-v${version}.zip`)
 const data = await readFile(archive)
 const end = data.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]))
 if (end < 0) throw new Error('not a ZIP archive')

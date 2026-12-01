@@ -10,7 +10,7 @@ import { ChartApplications } from './chart-applications.ts'
 import { startFtshareSettingsBridge, type FtshareSettingsService } from './ftshare-settings-bridge.ts'
 
 export const name = 'dsh-kline-sidebar'
-export const inject = ['webServer']
+export const inject = ['webServer', 'connection']
 
 const RUNTIME_DIR = runtimeDirectory()
 const RUNTIME_FILE = join(RUNTIME_DIR, 'services', `${process.pid}.json`)
@@ -51,6 +51,11 @@ interface WebServerContext {
   inject?(deps: string[], callback: (ctx: WebServerContext) => void): unknown
   systemPrompt?: { context(input: {name: string; order: number; text: (context: any) => string}): () => void }
   ftshareSettings?: FtshareSettingsService
+  connection?: {
+    // Feature detection keeps the same admission policy on older DSH hosts.
+    requestRejection?(request: IncomingMessage): unknown
+    admit?(request: IncomingMessage): unknown
+  }
   webServer: {
     register(route: {
       kind: 'prefix'
@@ -62,10 +67,29 @@ interface WebServerContext {
 
 export function apply(ctx: WebServerContext): void {
   const contexts = new ChartContextBroker(join(RUNTIME_DIR, 'views', String(process.pid)),()=>Date.now(),RUNTIME_DIR)
+  let admissionContext = ctx
+  // New Connection delegates to this nested service. Its injection must be
+  // granted to the caller too; keep it optional for pre-provider DSH hosts.
+  ctx.inject?.(['connection.authentication'], scoped => {
+    if (typeof scoped.connection?.admit !== 'function') return
+    scoped.effect(() => {
+      admissionContext = scoped
+      return () => { if (admissionContext === scoped) admissionContext = ctx }
+    }, 'dsh-kline: host authentication provider scope')
+  })
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',
     path: '/dsh-kline',
-    handler: (request, response) => serveRuntimeSession(request, response, contexts),
+    handler: (request, response) => {
+      const rejection = hostRequestRejection(admissionContext, request)
+      if (rejection !== undefined) {
+        const error = rejection === 401 ? 'host_authentication_required'
+          : rejection === 403 ? 'host_request_forbidden' : 'host_authentication_unavailable'
+        sendJson(response, rejection, {ok:false, error}, request.method === 'HEAD')
+        return
+      }
+      return serveRuntimeSession(request, response, contexts)
+    },
   }), 'dsh-kline: chart session route')
   ctx.inject?.(['systemPrompt'], scoped => {
     if (typeof scoped.systemPrompt?.context !== 'function') return
@@ -77,6 +101,34 @@ export function apply(ctx: WebServerContext): void {
     const bridge = startFtshareSettingsBridge({settings: scoped.ftshareSettings, runtimeDirectory: RUNTIME_DIR})
     scoped.effect(() => () => { void bridge.dispose() }, 'dsh-kline: FTShare settings credential bridge')
   })
+}
+
+/** Authenticate before reading a body, snapshot, credential or backend locator. */
+function hostRequestRejection(ctx: WebServerContext, request: IncomingMessage): 401 | 403 | 503 | undefined {
+  try {
+    const connection = ctx.connection
+    if (typeof connection?.admit === 'function') {
+      const admission = connection.admit(request) as {
+        rejection?: unknown
+        peer?: {principal?: {kind?: unknown}; signal?: {aborted?: boolean}}
+      } | null
+      if (!admission || typeof admission !== 'object') return 503
+      if ('rejection' in admission) return rejectionStatus(admission.rejection)
+      if (!admission.peer || typeof admission.peer.principal?.kind !== 'string') return 503
+      if (admission.peer.signal?.aborted) return 401
+      // State and credentials belong to the local owner, not a shared viewer.
+      return admission.peer.principal.kind === 'owner' ? undefined : 403
+    }
+    if (typeof connection?.requestRejection === 'function') {
+      const rejection = connection.requestRejection(request)
+      return rejection === undefined ? undefined : rejectionStatus(rejection)
+    }
+  } catch { /* Missing, disposed or failing admission must never permit access. */ }
+  return 503
+}
+
+function rejectionStatus(value: unknown): 401 | 403 | 503 {
+  return value === 401 || value === 403 ? value : 503
 }
 
 async function serveRuntimeSession(request: IncomingMessage, response: ServerResponse, contexts: ChartContextBroker): Promise<void> {

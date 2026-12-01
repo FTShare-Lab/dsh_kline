@@ -83,3 +83,43 @@ jobs:
 
       - name: Exercise standalone GitHub marketplace plugin
         run: python scripts/smoke-codex-package.py marketplace/ft-kline
+
+  host-admission:
+    name: DSH ${{ matrix.dsh }} admission
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dsh: ['0.2.2-rc.5', '0.2.3-alpha.3']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Set up pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@11.7.0 --activate
+      - name: Build the plugin and verify admission contracts
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build:sidebar
+          node --test tests/host-route-admission.test.ts
+          pnpm pack:release
+      - name: Install the real comparison host
+        env:
+          TEST_DSH_VERSION: ${{ matrix.dsh }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dsh-kline-host"
+          node --input-type=module -e 'import {writeFileSync} from "node:fs"; writeFileSync(process.env.RUNNER_TEMP+"/dsh-kline-host/pnpm-workspace.yaml", "allowBuilds:\n  \"@deepseek-ai/dsh-subprocess-local\": true\n  koffi: true\n  node-pty: true\n  protobufjs: true\n")'
+          pnpm --dir "$RUNNER_TEMP/dsh-kline-host" add "@deepseek-ai/dsh@$TEST_DSH_VERSION"
+      - name: Verify real host login and reject unauthenticated or cross-site requests
+        env:
+          DSH_KLINE_TEST_PYTHON: python
+          DSH_KLINE_TEST_DSH_BIN: ${{ runner.temp }}/dsh-kline-host/node_modules/@deepseek-ai/dsh/lib/bin.js
+        run: |
+          VERSION=$(node -p 'require("./package.json").version')
+          node scripts/smoke-dsh-profile.mjs "release/dsh-kline-v${VERSION}.tgz"
