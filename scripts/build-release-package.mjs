@@ -3,9 +3,11 @@ import { copyFile, cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { validateNpmMetadata } from './npm-metadata.mjs'
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
+validateNpmMetadata(manifest)
 if (!Array.isArray(manifest.files) || manifest.files.length === 0) {
   throw new Error('package.json must declare a non-empty files allowlist')
 }

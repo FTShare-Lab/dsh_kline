@@ -1,7 +1,7 @@
 {
   "name": "@ftshare-lab/dsh-kline",
   "version": "0.6.15",
-  "description": "Interactive stock charts and natural-language drawing for DeepSeek Harness: K-line/candlestick charts for A-share, Hong Kong and US stocks and indices, multi-market quotes, technical analysis and indicators, manual drawing, ABC waves, trend channels, support/resistance, multi-symbol comparison overlays, news and fundamentals.",
+  "description": "Stock and index charts for DeepSeek Harness: A-share, Hong Kong and US markets, natural-language drawing, ABC waves, trend channels, support/resistance, technical indicators, comparison overlays, news and fundamentals.",
   "license": "MIT",
   "type": "module",
   "files": [
