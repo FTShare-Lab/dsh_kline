@@ -33,6 +33,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 from core.adjustment import normalize_adjustment, adjustment_error
+from core.referral import ftshare_referral_url
 from tools.foreign_daily import fetch_foreign_daily, foreign_market, SOURCE_URL as FOREIGN_SOURCE_URL
 from tools.baostock_source import SOURCE as BAOSTOCK_SOURCE, SOURCE_URL as BAOSTOCK_SOURCE_URL, eligible_stock_code, fetch_stock_daily
 
@@ -543,7 +544,7 @@ def _ftshare_market_api(timeout: float) -> Any:
 def _ftshare_contract_status() -> dict[str, dict[str, Any]]:
     return {
         name: {
-            "doc": spec["doc"],
+            "doc": ftshare_referral_url(spec["doc"], campaign="codex" if os.environ.get("FT_KLINE_CODEX_MEMORY_ONLY") == "1" else "dsh"),
             "tier": spec["tier"],
             "transport": _FTSHARE_TRANSPORT_STATE.get(name, {}).get("transport"),
             "last_ok": bool(_FTSHARE_TRANSPORT_STATE.get(name, {}).get("last_ok")),

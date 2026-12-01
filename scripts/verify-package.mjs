@@ -2,9 +2,11 @@ import { access, readFile } from 'node:fs/promises'
 import { constants } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { validateNpmMetadata } from './npm-metadata.mjs'
+import { checkFtshareLinks } from './check-ftshare-links.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 validateNpmMetadata(JSON.parse(await readFile(`${root}/package.json`, 'utf8')))
+await checkFtshareLinks(root)
 const requiredFiles = [
   'lib/index.js',
   'lib/chart-service-status.js',

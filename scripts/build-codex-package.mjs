@@ -3,8 +3,10 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { codexPackageFiles } from './codex-package-files.mjs'
+import { checkFtshareLinks } from './check-ftshare-links.mjs'
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
+await checkFtshareLinks(root)
 const manifest = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'))
 const destination = resolve(process.argv[2] ?? resolve(root, 'release', `ft-kline-v${manifest.version}.zip`))
 

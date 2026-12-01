@@ -1195,7 +1195,7 @@
             <div class="settings-provider-actions"><button class="btn primary" id="ftshareConfigureBtn" type="button" data-i18n="configureAndTest">配置并测试</button><button class="btn" id="ftshareClearBtn" type="button" data-i18n="clearConfig">清除</button></div>
             <div class="settings-provider-status" id="ftshareConfigStatus" role="status" aria-live="polite"></div>
             <div class="settings-provider-note" data-i18n="sourceFreeMode">注册免费的 FTShare Key 后可使用套餐允许的个股 K 线；分钟 K、新闻等按接口和套餐提供。</div>
-            <div class="settings-link-row"><a href="https://market.ft.tech/gateway/doc/p/pb8eizu3" target="_blank" rel="noopener noreferrer" data-i18n="ftshareDocs">查看 API 文档</a></div>
+            <div class="settings-link-row"><a data-ftshare-entry="settings-docs" data-ftshare-destination="docs" href="https://market.ft.tech/gateway/doc/p/pb8eizu3?utm_source=dsh_kline&amp;utm_medium=AI&amp;utm_campaign=dsh&amp;utm_content=settings-docs" target="_blank" rel="noopener noreferrer" data-i18n="ftshareDocs">查看 API 文档</a></div>
           </div>
         </section>
         <section class="settings-section" id="settingsSectionUpdates" hidden>
@@ -10519,13 +10519,30 @@ function tickerStatusLabel(status, stale) {
   if (stale) return t("stale");
   return status === "delayed" ? t("delayed") : status === "closed" ? t("closed") : "";
 }
-const FTSHARE_SDK_URL = "https://github.com/FTShare-Lab/FTShare-python-sdk";
-const FTSHARE_MCP_URL = "https://github.com/FTShare-Lab/FTShare-MCP";
+const FTSHARE_SDK_URL = ftshareReferralUrl("https://github.com/FTShare-Lab/FTShare-python-sdk", "data-source-sdk");
+const FTSHARE_MCP_URL = ftshareReferralUrl("https://github.com/FTShare-Lab/FTShare-MCP", "data-source-mcp");
+const FTSHARE_DOCS_URL = ftshareReferralUrl("https://market.ft.tech/gateway/doc/p/pb8eizu3", "api-docs");
 const FTSHARE_WEBSITE_URL = "https://ftai.chat/ftshare";
+function ftshareReferralUrl(value, entry = "settings") {
+  try {
+    const url = new URL(value);
+    const owned = url.protocol === "https:" && !url.username && !url.password && !url.port && (
+      url.hostname === "ftai.chat" && ["/ftshare", "/login", "/me/profile"].includes(url.pathname.replace(/\/$/, "")) ||
+      url.hostname === "market.ft.tech" && url.pathname.startsWith("/gateway/doc/") ||
+      url.hostname === "github.com" && /^\/FTShare-Lab\/FTShare-(python-sdk|MCP)(\/|$)/i.test(url.pathname)
+    );
+    if (!owned) return value;
+    const content = /^[a-z0-9][a-z0-9_-]{0,47}$/.test(entry) ? entry : "settings";
+    url.searchParams.set("utm_source", "dsh_kline");
+    url.searchParams.set("utm_medium", "AI");
+    url.searchParams.set("utm_campaign", window.__FT_KLINE_APP__ ? "codex" : "dsh");
+    url.searchParams.set("utm_content", content);
+    return url.toString();
+  } catch { return value; }
+}
 function ftshareWebsiteUrl(entry = "settings") {
-  const campaign = window.__FT_KLINE_APP__ ? "codex" : "dsh";
   const content = ["header", "settings", "help", "welcome", "market_footer"].includes(entry) ? entry : "settings";
-  return `${FTSHARE_WEBSITE_URL}?utm_source=dsh_kline&utm_medium=AI&utm_campaign=${campaign}&utm_content=${content}`;
+  return ftshareReferralUrl(FTSHARE_WEBSITE_URL, content);
 }
 function ftshareAccountUrl(entry = "settings") {
   const url = new URL(ftshareWebsiteUrl(entry));
@@ -10539,11 +10556,11 @@ function ftshareAccountUrl(entry = "settings") {
 function syncFtshareReferralLink() {
   document.querySelectorAll("[data-ftshare-entry]").forEach((link) => {
     const entry = link.dataset.ftshareEntry || "settings";
-    link.href = link.dataset.ftshareDestination === "account" ? ftshareAccountUrl(entry) : ftshareWebsiteUrl(entry);
+    link.href = link.dataset.ftshareDestination === "account" ? ftshareAccountUrl(entry)
+      : link.dataset.ftshareDestination === "docs" ? ftshareReferralUrl(FTSHARE_DOCS_URL, entry) : ftshareWebsiteUrl(entry);
   });
 }
 
-const FTSHARE_DOCS_URL = "https://market.ft.tech/gateway/doc/p/pb8eizu3";
 const DSH_KLINE_VERSION = "__DSH_KLINE_VERSION__";
 const WELCOME_STORAGE_KEY = "dsh_kline_welcome_seen_v1";
 function setSettingsOpen(open) {
@@ -10686,7 +10703,7 @@ function renderHelpPopover() {
     `<li>${escapeHtml(t("helpStepFour"))}</li>` +
     `</ol>` +
     `<div class="help-examples"><div class="settings-info-title">${escapeHtml(t("helpExamplesTitle"))}</div><code>${escapeHtml(t("helpExampleOne"))}</code><code>${escapeHtml(t("helpExampleTwo"))}</code><code>${escapeHtml(t("helpExampleThree"))}</code><code>${escapeHtml(t("helpExampleFour"))}</code></div>` +
-    `<p class="settings-link-row"><a href="${escapeHtml(ftshareWebsiteUrl("help"))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ftshareWebsite"))}</a> · <a href="${FTSHARE_DOCS_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ftshareDocs"))}</a></p>`;
+    `<p class="settings-link-row"><a href="${escapeHtml(ftshareWebsiteUrl("help"))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ftshareWebsite"))}</a> · <a href="${escapeHtml(ftshareReferralUrl(FTSHARE_DOCS_URL, "help-docs"))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ftshareDocs"))}</a></p>`;
 }
 function showSettingsSection(section = "") {
   const menu = document.getElementById("settingsMenuList");
@@ -10733,7 +10750,7 @@ function marketDataSourcePresentation(source, sourceUrl = "") {
 function marketDataSourceMarkup(source, sourceUrl = "") {
   const presentation = marketDataSourcePresentation(source, sourceUrl);
   if (!presentation.url) return `<strong>${escapeHtml(presentation.label)}</strong>`;
-  return `<a class="data-source-link" href="${escapeHtml(presentation.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(presentation.label)}</a>`;
+  return `<a class="data-source-link" href="${escapeHtml(ftshareReferralUrl(presentation.url, "data-source"))}" target="_blank" rel="noopener noreferrer">${escapeHtml(presentation.label)}</a>`;
 }
 function renderSettingsSource() {
   const el = document.getElementById("settingsSourceStatus");
