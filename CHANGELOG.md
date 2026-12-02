@@ -4,6 +4,8 @@
 
 ## 未发布
 
+- 中英文 README 补充 FT 金融工作台的组合安装入口与微信群，说明 K-Line 已由组合包依赖安装；保留原始二维码分辨率、标注有效期和失效反馈方式，并将社群图片纳入 Codex 安装包与公开快照。
+
 - 补齐设置／帮助中的 FTShare API 文档、SDK／MCP 来源说明及指南链接的 UTM，统一 `utm_source=dsh_kline`；构建和打包增加全入口校验，覆盖 DSH／Codex、登录回跳和动态数据来源链接。仅标记人可点击的推广／说明链接，不改动行情请求或 API 基地址。
 
 - 全部 K-Line 新推广链接统一使用 `utm_source=dsh_kline`，GitHub、微信等来访渠道改由 `utm_medium` 区分，README 的位置与语言保留在 `utm_content`；推广后台兼容旧链接与历史报表，保留不同产品的数据隔离。
