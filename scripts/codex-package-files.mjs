@@ -35,6 +35,7 @@ const allowlist = [
   'docs/images/natural-language-abc-wolong-2026-10-27.png',
   'docs/images/natural-language-descending-channel-wolong-2026-10-27.png',
   'docs/images/dsh-market.png',
+  'docs/images/wechat-community.jpg',
   'docs/fixtures/price-pattern-real-v1.json',
   'codex_server.py', 'codex_runtime', 'core', 'config/basic-symbols.json', 'view',
   // Only provider/indicator/geometry modules shared by the Codex adapter.
