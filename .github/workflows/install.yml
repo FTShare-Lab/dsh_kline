@@ -3,8 +3,12 @@ name: Cross-platform install
 on:
   pull_request:
   push:
-    branches: [main, test, 'codex/**']
+    branches: [main, test]
   workflow_dispatch:
+
+concurrency:
+  group: install-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

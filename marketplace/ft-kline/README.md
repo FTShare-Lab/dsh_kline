@@ -181,7 +181,7 @@ codex plugin add ft-kline@ftshare
 
 ## 交流与反馈
 
-**微信群：DSH 金融工作台插件讨论二群。** 交流 K-Line 绘图、金融工作台安装与使用体验；问题追踪和功能建议请提交 [GitHub Issues](https://github.com/FTShare-Lab/dsh_kline/issues?utm_source=dsh_kline&utm_medium=github&utm_campaign=community&utm_content=readme-issues-zh)。
+**微信群：DSH 金融工作台插件讨论三群。** 交流 K-Line 绘图、金融工作台安装与使用体验；问题追踪和功能建议请提交 [GitHub Issues](https://github.com/FTShare-Lab/dsh_kline/issues?utm_source=dsh_kline&utm_medium=github&utm_campaign=community&utm_content=readme-issues-zh)。
 
 二维码标注有效期至 **2026-12-09**，以微信提示为准。过期或无法入群时，请通过 Issues 提醒更新。点击二维码可查看原图。
 

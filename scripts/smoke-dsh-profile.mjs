@@ -6,6 +6,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { waitForBackendReady } from './smoke-service-readiness.mjs'
 
 const project = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const archive = resolve(process.argv[2] || '')
@@ -141,8 +142,15 @@ try {
   const cookie=login.headers.getSetCookie().map(value=>value.split(';')[0]).join('; ')
   assert.ok(cookie,'the host did not issue a session cookie')
   const headers={Cookie:cookie}
-  const diagnostics=await fetch(sidecarHealth,{headers})
-  const diagnosticsText=await diagnostics.text()
+  // A registered locator and healthy MCP service can precede the sidecar's
+  // backend handoff. Retry only the explicit preparation response; admission
+  // failures and unexpected backend errors must still fail immediately.
+  const diagnostics=await waitForBackendReady(async()=>{
+    assert.equal(child.exitCode,null,'DSH exited while the sidecar backend was preparing')
+    const response=await fetch(sidecarHealth,{headers,signal:AbortSignal.timeout(5000)})
+    return {status:response.status,text:await response.text()}
+  })
+  const diagnosticsText=diagnostics.text
   assert.equal(diagnostics.status,200,`sidecar must reach its own live backend: ${scrub(diagnosticsText)}`)
   const detail=JSON.parse(diagnosticsText)
   assert.equal(detail.ok,true)
